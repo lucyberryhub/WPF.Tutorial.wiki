@@ -42,7 +42,7 @@ Let’s start by creating a simple style for a `Button` control. This style will
 </Window>
 ```
 
-**Explanation:**
+**Berry Vibe:**
 - 🍓 **`Window.Resources`**: We define the `Style` inside the `Window.Resources` tag. This way, the style will be available throughout the window.
 - 🍒 **`TargetType="Button"`**: This style is applied to all `Button` controls.
 - 🌟 **`Setter`**: Each setter defines a property (like `Background`) and the value to assign to that property (like `LightPink`).
@@ -88,7 +88,7 @@ In this step, we’ll create a control template for the `Button` that changes it
 </Window>
 ```
 
-**Explanation:**
+**Berry Vibe:**
 - 🍓 **`ControlTemplate`**: The `ControlTemplate` replaces the default appearance of the `Button` with a custom layout.
 - 🍒 **`Ellipse`**: We use an `Ellipse` to create a circular shape for the button’s background, giving it a cute berry-like look. The `Stroke` and `StrokeThickness` properties add a purple border to make it pop.
 - 🌟 **`ContentPresenter`**: This is where the button's content (like the text) will be displayed. It’s placed in the center of the `Grid`, and will display the button’s text, like “Click to Grow Berries”.
@@ -154,7 +154,7 @@ We’ll use the `VisualStateManager` to create a visual effect when the user hov
 </Window>
 ```
 
-**Explanation:**
+**Berry Vibe:**
 - 🍓 **`ControlTemplate.Triggers`**: This is where we define what happens when certain events occur on the button. In this case, we’re listening for `MouseEnter` (hover over) and `MouseLeave` (stop hovering).
 - 🍒 **`EventTrigger`**: Triggers animations in response to events. When the mouse enters the button, the background color of the ellipse will animate from `Pink` to `LightCoral`.
 - 🌟 **`ColorAnimation`**: Animates the color change of the `Ellipse.Fill` property. This gives the button a dynamic feel when the user hovers over it.
@@ -184,7 +184,7 @@ In a large application, you’ll likely want to apply your styles across multipl
 </Application>
 ```
 
-**Explanation:**
+**Berry Vibe:**
 - 🍓 **Global Styles**: By defining the style in `App.xaml`, the button style will be applied throughout the application without having to duplicate it in each window.
 
 ---
