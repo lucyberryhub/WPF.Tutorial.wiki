@@ -46,7 +46,7 @@ A fade-in effect gradually changes the opacity of an element from transparent to
 </Window>
 ```
 
-**Explanation:**
+**Berry Vibe:**
 - 🍓 **`Button`**: A simple button named `BerryButton` in the center of the window that will be animated.
 - 🌟 **`Storyboard`**: A container for animations. We use a `DoubleAnimation` to animate the `Opacity` property.
 - 🍒 **`Opacity`**: This property controls the transparency of the `Button`. We set it to go from 0 (completely invisible) to 1 (completely visible).
@@ -73,7 +73,7 @@ public MainWindow()
 }
 ```
 
-**Explanation:**
+**Berry Vibe:**
 - 🍓 **`BerryButton.Click`**: When the button is clicked, it triggers the `FadeInStoryboard` to begin.
 - 🌟 **`FadeInStoryboard.Begin()`**: Starts the fade-in animation, making the button fade into view.
 
@@ -107,7 +107,7 @@ Next, let’s animate the button to grow in size, just like your berries growing
 </Window>
 ```
 
-**Explanation:**
+**Berry Vibe:**
 - 🍓 **`Width`** and **`Height`**: We animate the `Width` and `Height` properties of the `BerryButton` to make it grow and shrink.
 - 🌟 **`AutoReverse="True"`**: Makes the button return to its original size after the animation completes.
 
@@ -132,7 +132,7 @@ public MainWindow()
 }
 ```
 
-**Explanation:**
+**Berry Vibe:**
 - 🍓 **`ScaleStoryboard.Begin()`**: Starts the scaling animation, making the button grow in size.
 
 ---
@@ -171,7 +171,7 @@ You can also combine animations for a more dynamic effect! For example, let’s 
 </Window>
 ```
 
-**Explanation:**
+**Berry Vibe:**
 - 🍓 **Multiple Animations**: Both the fade and scale animations are combined into a single `Storyboard`. These animations will run simultaneously when triggered.
 
 #### **C# Code for Triggering Combined Animations**
@@ -189,7 +189,7 @@ public MainWindow()
 }
 ```
 
-**Explanation:**
+**Berry Vibe:**
 - 🍓 **`CombinedStoryboard.Begin()`**: This triggers both the fade and scale animations at the same time when the button is clicked.
 
 ---
@@ -211,7 +211,7 @@ For a more natural feel, you can add easing functions that control the pace of t
 </Storyboard>
 ```
 
-**Explanation:**
+**Berry Vibe:**
 - 🍓 **`QuadraticEase`**: An easing function that smooths the animation by applying an acceleration curve.
 - 🌟 **`EasingMode="EaseInOut"`**: Makes the animation slow down at the start and end for a more organic feel.
 
