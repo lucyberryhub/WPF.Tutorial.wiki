@@ -28,7 +28,7 @@ public class Berry
 }
 ```
 
-**Explanation:**
+**Berry Vibe:**
 - 🍓 The `Berry` class is simple and just contains a single property: `Name`.
 - This model holds the raw data and doesn’t include any UI logic or presentation-specific code.
 
@@ -78,7 +78,7 @@ public class BerryViewModel : INotifyPropertyChanged
 }
 ```
 
-**Explanation:**
+**Berry Vibe:**
 - 🍓 **`CurrentBerry`**: This property holds the berry object. When this property changes, it triggers the `PropertyChanged` event, which tells the View to update itself with the new value.
 - 🍒 **`INotifyPropertyChanged`**: The `ViewModel` implements this interface to notify the View when a property has changed. This is crucial for data-binding in WPF, as it ensures the UI automatically updates when the data changes.
 - 🌟 **`OnPropertyChanged`**: This method is used to trigger the property change event, allowing the View to react to changes in the ViewModel.
@@ -108,7 +108,7 @@ The **View** is the UI layer, and it’s responsible for displaying the data. Wi
 </Window>
 ```
 
-**Explanation:**
+**Berry Vibe:**
 - 🍓 **`Window.DataContext`**: We set the **ViewModel** as the `DataContext` of the window. This means the window (and any controls within it) can access the ViewModel and bind to its properties.
 - 🍒 **`TextBlock`**: This control is bound to the `CurrentBerry.Name` property in the ViewModel using the `{Binding}` syntax.
     - The `TextBlock` will display the name of the berry (e.g., “Strawberry”) as defined in the `BerryViewModel`.
@@ -169,7 +169,7 @@ public class BerryViewModel : INotifyPropertyChanged
 }
 ```
 
-**Explanation:**
+**Berry Vibe:**
 - 🍓 **`ChangeBerryCommand`**: This command allows us to trigger the `ChangeBerry` method when a button is clicked.
 - 🍒 **`RelayCommand`**: This is a simple implementation of the `ICommand` interface, which makes it easy to handle button clicks in MVVM (you can use any command implementation you prefer).
 - 🌟 **`ChangeBerry`**: This method changes the `Name` of the current berry from “Strawberry” to “Blueberry.”
@@ -199,7 +199,7 @@ Let’s now add the button to the **View** that will trigger the change of berry
 </Window>
 ```
 
-**Explanation:**
+**Berry Vibe:**
 - 🍓 **`Button`**: The button is bound to the `ChangeBerryCommand` in the **ViewModel** using the `Command` property.
     - When clicked, the `ChangeBerryCommand` will be executed, changing the berry's name from "Strawberry" to "Blueberry."
 
