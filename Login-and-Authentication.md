@@ -34,7 +34,7 @@ Here’s a simple layout in XAML:
 </Window>
 ```
 
-**Explanation:**
+**Berry Vibe:**
 - 🍓 **`TextBox`**: Used for entering the username.
 - 🍒 **`PasswordBox`**: A special box to securely enter the password (the text will be masked).
 - 🌟 **`Button`**: The login button that, when clicked, will validate the username and password.
@@ -69,7 +69,7 @@ private void Login_Click(object sender, RoutedEventArgs e)
 }
 ```
 
-**Explanation:**
+**Berry Vibe:**
 - 🍓 **`Username.Text`** and **`Password.Password`**: Access the text from the `TextBox` and `PasswordBox` controls, respectively.
 - 🍒 **`if` condition**: If the username and password match the predefined ones (`"admin"` and `"1234"`), the user is authenticated and welcomed with a message.
 - 🌟 **`MessageBox.Show`**: Displays a message to the user, either a welcome message or an error message.
@@ -114,7 +114,7 @@ private void Login_Click(object sender, RoutedEventArgs e)
 }
 ```
 
-**Explanation:**
+**Berry Vibe:**
 - 🍓 **`failedAttempts`**: A counter to keep track of the number of failed login attempts.
 - 🍒 **`if (failedAttempts >= 3)`**: If there have been 3 or more failed attempts, the system will lock out the user, displaying a warning message and closing the window.
 - 🌟 **`MessageBox.Show`**: Displays the remaining number of attempts or a warning when the limit is reached.
@@ -153,7 +153,7 @@ private void Login_Click(object sender, RoutedEventArgs e)
 }
 ```
 
-**Explanation:**
+**Berry Vibe:**
 - 🍓 **`SQLiteConnection`**: Connects to an SQLite database.
 - 🍒 **`cmd.Parameters.AddWithValue`**: Prevents SQL injection and securely adds the username and password to the query.
 - 🌟 **`ExecuteReader()`**: Executes the query and checks if there’s a matching user in the database.
@@ -179,7 +179,7 @@ private void Logout_Click(object sender, RoutedEventArgs e)
 }
 ```
 
-**Explanation:**
+**Berry Vibe:**
 - 🍓 **`MessageBox.Show`**: Displays a message confirming that the user has logged out successfully.
 - 🌟 **`this.Close()`**: Closes the current window. If you have a main window, you can open the login window again here.
 
@@ -205,7 +205,7 @@ private void Login_Click(object sender, RoutedEventArgs e)
 }
 ```
 
-**Explanation:**
+**Berry Vibe:**
 - 🍓 **`SessionManager.CurrentUser`**: A static class that stores the current logged-in user.
 - 🌟 **`MessageBox.Show`**: Displays a personalized welcome message for the logged-in user.
 
