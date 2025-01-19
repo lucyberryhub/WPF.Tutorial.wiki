@@ -1,4 +1,4 @@
-# 🍓 TroubleBerry WPF Wiki - **Decimal Point Issue in TextBox Bindings** 🍒
+# 🍓 **Decimal Point Issue in TextBox Bindings** 🍒
 
 Hello, cuties! ✨ Welcome to the **TroubleBerry WPF** wiki, where we explore the challenges and solutions in the most delightful way 🍓💖. Today, we're going to talk about an issue where a `TextBox` bound to a `double` type property *just doesn't let you type in the decimal point* 🍒! 😱 But don't worry, let's figure it out together—like sweet cherries on a cake! 🍰
 
