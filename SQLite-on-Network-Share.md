@@ -18,6 +18,62 @@ SQLite’s **shared cache mode** makes everything super smooth on network shares
 
 WAL mode is like an overripe cherry—messy and not cute for network shares! 🍒 Instead, switch to the **DELETE journal mode** for smooth operations. 🍰
 
+## 🍓 What is WAL Mode? 💖  
+WAL (Write-Ahead Logging) mode is a journaling mode in SQLite that’s as **efficient as a berry smoothie** when used locally. 🌟  
+
+When SQLite writes data, instead of directly modifying the database file 🍒, WAL mode:  
+1. Appends changes to a **separate WAL file**.  
+2. Periodically merges the WAL file back into the database file.  
+
+This approach lets **readers and writers access the database simultaneously**, making things much faster than the traditional "rollback journal" method.  
+
+---
+
+## 🍒 Benefits of WAL Mode ✨  
+### 🌸 1. Concurrent Access  
+Readers don’t block writers, and writers don’t block readers! It’s a **smooth workflow** like a berry farm with no waiting lines. 🍓  
+
+### 🌸 2. Performance  
+WAL mode avoids costly operations like overwriting the original database file, making writes **super speedy**! ⚡🍒  
+
+### 🌸 3. Crash Recovery  
+If SQLite crashes while using WAL mode, the WAL file preserves all unmerged changes, so no berry data is lost. 🍓✨  
+
+---
+
+## 🍓 Why WAL Mode Doesn’t Work on Network Shares 💔  
+While WAL mode is perfect for local databases, it’s a **bad choice for network shares** because:  
+
+### 🌸 1. File Locking Issues 🚨  
+SQLite depends on **file locks** for coordinating access to the database and WAL file. On network shares, file locking is unreliable (like trying to hold a wiggly cherry 😅), which can corrupt the database.  
+
+### 🌸 2. Multiple Machines Access  
+Network shares involve multiple computers accessing the same database. WAL mode wasn’t designed for this! 🍒 The merging process fails because of conflicting locks across machines.  
+
+### 🌸 3. Performance Bottlenecks  
+WAL writes are optimized for local disks. On network shares, appending changes to the WAL file slows down due to network latency. It’s like pouring syrup on a berry pie—it takes forever! 🥧🍓  
+
+---
+
+## 🍒 What’s the Alternative?  
+For network shares, **DELETE journal mode** is the way to go! 💕 Here’s why:  
+1. It creates a simple **rollback journal** for crash recovery.  
+2. It works fine with file locking on network shares.  
+3. It avoids the complexity of WAL file merging.  
+
+In DELETE mode, SQLite:  
+- Creates a temporary journal file 🍒 during writes.  
+- Deletes the journal file after a successful write.  
+
+---
+
+## 🍒 When Should I Use WAL Mode?  
+WAL mode is best for:  
+- **Local Databases:** Single machine access with lots of reads and writes.  
+- **Apps with High Concurrency:** Like an offline berry-sorting app! 🍓  
+
+---
+
 🍒 **How to Do It:**
 We’ll set `PRAGMA journal_mode = DELETE` inside the **berry core** of our `MyDbContext` class. 🌟
 
