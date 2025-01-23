@@ -132,3 +132,148 @@ public partial class CuteTableView : UserControl
 When you bind `ComboValue` to `"BerrySpecialValue"`, the `TextBlock` turns transparent with a cute tooltip! 🍒✨  
 
 ---
+
+### 🍒 **Berry, Cherry, and Juicy Localizations** 🍓
+
+---
+
+### 💡 **Overview**
+Next Lucy wants to work with a **DataGrid** that supports:
+1. Multiple juicy berry values (e.g., `cherry_round`, `blueberry_square`, `strawberry_triangle`).
+2. Comparing selected combo berry values (`comboBerryValue`) against localized fruity strings.  
+3. Resetting invalid entries with a juicy warning message if the user selects the forbidden fruit! 🍓
+
+---
+
+### 🍓 **Step 1: Updating the TemplateHelper**
+
+Lucy’s `TemplateHelper` is now updated to handle a **list of berry localizations**, like `cherry_round`, `blueberry_square`, and `strawberry_star`.
+
+#### **Code**
+```csharp
+public static DataTemplate CreateBerryEditingTemplate(string berryBindingProperty, List<string> berryLocalizedStrings = null)
+{
+    var berryTemplate = new DataTemplate(typeof(TextBox));
+
+    var berryTextBoxFactory = new FrameworkElementFactory(typeof(TextBox));
+    berryTextBoxFactory.SetBinding(TextBox.TextProperty, new Binding(berryBindingProperty) { Mode = BindingMode.TwoWay });
+    berryTextBoxFactory.SetValue(TextBox.VerticalContentAlignmentProperty, VerticalAlignment.Center);
+    berryTextBoxFactory.SetValue(TextBox.HorizontalContentAlignmentProperty, HorizontalAlignment.Center);
+
+    if (berryLocalizedStrings != null && berryLocalizedStrings.Any())
+    {
+        berryTextBoxFactory.SetValue(FrameworkElement.TagProperty, berryLocalizedStrings);
+        berryTextBoxFactory.AddHandler(TextBox.KeyUpEvent, new System.Windows.Input.KeyEventHandler(SharedBerryTextBox_KeyUp));
+    }
+
+    berryTemplate.VisualTree = berryTextBoxFactory;
+    return berryTemplate;
+}
+```
+
+---
+
+### 🍒 **Step 2: Shared KeyUp Event Handler**
+
+The `SharedBerryTextBox_KeyUp` method now checks the fruity values passed in the `Tag` property against the current **comboBerryValue**. If a match is found, reset the TextBox to `"0"` and show a warning about forbidden fruit! 🍓
+
+#### **Code**
+```csharp
+private static void SharedBerryTextBox_KeyUp(object sender, System.Windows.Input.KeyEventArgs e)
+{
+    if (sender is TextBox berryTextBox && berryTextBox.IsFocused)
+    {
+        var berryLocalizedStrings = berryTextBox.Tag as List<string>;
+
+        if (berryLocalizedStrings != null)
+        {
+            foreach (var berryString in berryLocalizedStrings)
+            {
+                if (berryString == comboBerryValue)
+                {
+                    berryTextBox.Text = "0"; // Reset the berry value
+                    MessageBox.Show($"{berryString} is not allowed here! 🍒", "Warning", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    break;
+                }
+            }
+        }
+    }
+}
+```
+
+---
+
+### 🍓 **Step 3: Localized Berry DataGrid Setup**
+
+Lucy’s `DataGrid` columns now use a list of berry values like:
+- `cherry_round`
+- `blueberry_square`
+- `strawberry_star`
+- `raspberry_diamond`
+- `blackberry_hexagon`
+
+#### **Code**
+```csharp
+BerryCellEditingTemplate = TemplateHelper.CreateBerryEditingTemplate("BerryDimensionText",
+    new List<string>
+    {
+        localizedBerries["cherry_round"],
+        localizedBerries["blueberry_square"],
+        localizedBerries["strawberry_star"]
+    });
+```
+
+---
+
+### 🍒 **Step 4: Adding Columns**
+
+Lucy’s fruity DataGrid looks as juicy as ever! 🍓 She defines a variety of berry-related columns for her app.
+
+#### **Code**
+```csharp
+var berryColumns = new List<DataGridColumn>
+{
+    new DataGridTextColumn
+    {
+        Header = localizedBerries["berry_name"],
+        Binding = new Binding("BerryName") { Mode = BindingMode.TwoWay },
+        Width = new DataGridLength(1, DataGridLengthUnitType.Star)
+    },
+    new DataGridComboBoxColumn
+    {
+        Header = localizedBerries["berry_shape"],
+        ItemsSource = new List<string>
+        {
+            localizedBerries["cherry_round"],
+            localizedBerries["blueberry_square"],
+            localizedBerries["strawberry_star"],
+            localizedBerries["raspberry_diamond"],
+            localizedBerries["blackberry_hexagon"]
+        },
+        SelectedItemBinding = new Binding("BerryShape") { Mode = BindingMode.TwoWay },
+        Width = new DataGridLength(1, DataGridLengthUnitType.Star)
+    },
+    new DataGridTemplateColumn
+    {
+        Header = localizedBerries["berry_size"],
+        CellEditingTemplate = TemplateHelper.CreateBerryEditingTemplate("BerrySizeText",
+            new List<string>
+            {
+                localizedBerries["cherry_round"],
+                localizedBerries["blueberry_square"]
+            }),
+        Width = new DataGridLength(1, DataGridLengthUnitType.Star)
+    }
+};
+
+BerryTableControl.SetBerryColumns(berryColumns);
+```
+
+---
+
+### 🍓 **Lucy’s Juicy Takeaways**
+1. **Reusable Templates**: By using lists of localized berries, Lucy can easily update or add new fruits to her DataGrid.
+2. **Error Handling**: Invalid entries are reset, and the user receives a friendly fruity warning.
+3. **Juicy UX**: The fruity column headers and warnings make the app fun and interactive! 🍒
+
+---
