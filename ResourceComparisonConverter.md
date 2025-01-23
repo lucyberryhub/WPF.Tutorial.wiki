@@ -135,8 +135,6 @@ When you bind `ComboValue` to `"BerrySpecialValue"`, the `TextBlock` turns trans
 
 ### 🍒 **Berry, Cherry, and Juicy Localizations** 🍓
 
----
-
 ### 💡 **Overview**
 Next Lucy wants to work with a **DataGrid** that supports:
 1. Multiple juicy berry values (e.g., `cherry_round`, `blueberry_square`, `strawberry_triangle`).
