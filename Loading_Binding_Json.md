@@ -7,20 +7,20 @@ Hey, Sweetie! 🌸 Ready to dive into some cutie-patootie coding magic? 💖 In 
 First, let's create our super cute model that will hold all the important properties of our Cherry Berry items. 💖 We’re going to make sure each property is ready for binding in our XAML. Don’t forget to make those properties reactive with `SetProperty` for a smooth data flow! 🌸
 
 ```csharp
-using Fw.Models;
-using Fw.StaticMenu.DynamicMenuItem.ViewModels;
+using Models;
+using ViewModels;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 
-namespace Fw.StaticMenu.DynamicMenuItem.Models
+namespace Models
 {
-    public class CherryBerryModel : BaseViewModel, IHasId
+    public class CherryBerryModel : BaseViewModel
     {
         private long _id;
         private string _title;
         private string _spec;
-        private string _sangihikae;
-        private string _tosshutsusunpou;
+        private string _s;
+        private string _t;
         private bool _isChecked;
 
         // ID (key for our Cherry Berry!)
@@ -35,8 +35,8 @@ namespace Fw.StaticMenu.DynamicMenuItem.Models
         public string Spec { get => _spec; set => SetProperty(ref _spec, value); }
 
         // Other cute properties you want to bind
-        public string Sangihikae { get => _sangihikae; set { _sangihikae = value; OnPropertyChanged(nameof(Sangihikae)); } }
-        public string Tosshutsusunpou { get => _tosshutsusunpou; set { _tosshutsusunpou = value; OnPropertyChanged(nameof(Tosshutsusunpou)); } }
+        public string S { get => _s; set { _s = value; OnPropertyChanged(nameof(S)); } }
+        public string T { get => _t; set { _t = value; OnPropertyChanged(nameof(T)); } }
 
         // Checkbox properties (yay or nay? 💖)
         public bool IsChecked { get => _isChecked; set { _isChecked = value; OnPropertyChanged(nameof(IsChecked)); } }
