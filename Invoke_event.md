@@ -1,4 +1,4 @@
-# 🍒🍓 Lucy Berry Tutorial of the Day: Close the Cherry Popup! 🍓🍒
+# 🍒🍓 Invoke Event to Close the Cherry Popup! 🍓🍒
 
 Welcome, sweet cherry berry! 🍒🍓 Let’s have fun today and learn how to close a cute popup using an event called `CloseRequested` 🍒. I’ll walk you through everything step by step, so you can make your popup *super cute* and *super functional* like Lucy Berry! 🌸
 
