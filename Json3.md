@@ -198,3 +198,202 @@ And after the teacher made changes, here’s the **updated data** in our cherry-
 ```
 
 ---
+
+
+
+# **🎯 Smart JSON Updates: How to Modify Specific Properties Without Changing Everything! 🚀**
+
+## **📖 Story: Meet Alex, the JSON Data Manager!**
+Alex is a **young software engineer** who loves playing with **data**! 📊  
+One day, Alex was given a **special mission**:  
+
+💼 *"You need to update only a few properties in a JSON file without affecting the rest of the data!"*  
+
+Alex thought:  
+*"If I just save the entire object, it will overwrite everything... but I only want to change a few things! How do I do that?"* 🤔  
+
+💡 *That's when Alex discovered the secret technique—partial updates!* 🔥  
+
+---
+
+## **📝 The Goal**
+We have a **list of data** stored in a JSON file, and we want to:  
+✅ **Find the matching item in JSON**  
+✅ **Update only the required properties** (without touching others)  
+✅ **Set `isUpdated = true` for the modified item**  
+
+---
+  
+## **🚀 Step 1: Loading JSON Data Like a Pro!**
+Before making any updates, we need to **load the JSON file**.  
+Alex wrote a smart function to do this:  
+
+### **📌 `LoadTableDataAsync()` – Read JSON from File**
+```csharp
+public async Task<List<LucyModel>> LoadTableDataAsync()
+{
+    // 🛑 If the file doesn't exist, return an empty list
+    if (!File.Exists(tempJsonFile)) return new List<LucyModel>();
+
+    using (var reader = new StreamReader(tempJsonFile))
+    {
+        // 📝 Read the entire JSON file
+        string jsonData = await reader.ReadToEndAsync();
+        
+        // 🔄 Convert JSON text into a List of objects
+        return JsonConvert.DeserializeObject<List<LucyModel>>(jsonData) ?? new List<LucyModel>();
+    }
+}
+```
+
+### **🔍 What’s Happening Here?**
+✅ First, it **checks** if the JSON file exists (to avoid errors).  
+✅ It **reads the JSON content** asynchronously.  
+✅ It **deserializes** the JSON into a list of `LucyModel` objects.  
+✅ If the file is **empty**, it returns an **empty list** (so the app doesn’t crash).  
+
+---
+
+## **🚀 Step 2: Updating Only Specific Properties!**
+Now, Alex wants to **update only selected properties**.  
+
+💡 **Example Scenario:**  
+🔹 We have a list of **furniture** in a JSON file.  
+🔹 We only want to update the **price** and **discount** of a chair without modifying other properties like color, brand, etc.  
+
+### **📌 `UpdateSelectedPropertiesAsync()` – Modify Only What’s Needed!**
+```csharp
+public async Task UpdateSelectedPropertiesAsync(string itemId, decimal newPrice, int newDiscount)
+{
+    // 🔄 Step 1: Load existing data from JSON
+    var items = await LoadTableDataAsync();
+
+    // 🔍 Step 2: Find the item that needs to be updated
+    var itemToUpdate = items.FirstOrDefault(item => item.Id == itemId);
+
+    if (itemToUpdate != null)
+    {
+        // ✨ Step 3: Update ONLY the required properties
+        itemToUpdate.Price = newPrice;
+        itemToUpdate.Discount = newDiscount;
+        itemToUpdate.IsUpdated = true; // ✅ Mark as updated
+
+        // 💾 Step 4: Save changes back to JSON
+        await SaveTableDataAsync(items);
+    }
+}
+```
+
+### **🔍 What’s Happening Here?**
+✅ **Finds the correct item** using `item.Id == itemId`.  
+✅ **Updates only** `Price` and `Discount` (does NOT overwrite other properties).  
+✅ **Marks `isUpdated = true`** so we know which item was changed.  
+✅ **Saves the updated list** back to the JSON file.  
+
+---
+
+## **🚀 Step 3: Saving the Updated Data!**
+Once Alex successfully updated the properties, he needed to **write the modified data back to the JSON file**.
+
+### **📌 `SaveTableDataAsync()` – Save JSON Data Like a Pro!**
+```csharp
+public async Task SaveTableDataAsync(List<LucyModel> updatedData)
+{
+    // 🔄 Convert the updated list back to JSON format
+    string updatedJson = JsonConvert.SerializeObject(updatedData, Formatting.Indented);
+
+    // 💾 Save the JSON to file
+    await File.WriteAllTextAsync(tempJsonFile, updatedJson);
+}
+```
+
+### **🔍 What’s Happening Here?**
+✅ **Serializes the list** of objects back to JSON format.  
+✅ **Overwrites the file** with the new data (preserving the updates).  
+✅ **Uses `Formatting.Indented`** to make the JSON **human-readable**.  
+
+---
+
+## **🚀 Final Result: What the JSON Looks Like Before and After!**
+### **📌 Original JSON File (Before Update)**
+```json
+[
+    {
+        "Id": "A123",
+        "Name": "Wooden Chair",
+        "Price": 50.00,
+        "Discount": 5,
+        "IsUpdated": false
+    }
+]
+```
+
+### **📌 JSON File (After Update)**
+```json
+[
+    {
+        "Id": "A123",
+        "Name": "Wooden Chair",
+        "Price": 45.00,
+        "Discount": 10,
+        "IsUpdated": true
+    }
+]
+```
+🔹 **Only `Price` and `Discount` changed!**  
+🔹 **Other properties (like `Name`) remained the same.**  
+🔹 **The `isUpdated` flag helps track changes.**  
+
+---
+
+## **🎯 Why Is This Important?**
+💡 **Problem Before:** Overwriting entire objects would remove unchanged data.  
+✅ **Now:** We update **only what’s needed**, keeping everything else intact!  
+
+---
+
+## **🚀 Bonus: Full Code for Quick Copy-Paste!**
+```csharp
+public async Task<List<LucyModel>> LoadTableDataAsync()
+{
+    if (!File.Exists(tempJsonFile)) return new List<LucyModel>();
+
+    using (var reader = new StreamReader(tempJsonFile))
+    {
+        string jsonData = await reader.ReadToEndAsync();
+        return JsonConvert.DeserializeObject<List<LucyModel>>(jsonData) ?? new List<LucyModel>();
+    }
+}
+
+public async Task UpdateSelectedPropertiesAsync(string itemId, decimal newPrice, int newDiscount)
+{
+    var items = await LoadTableDataAsync();
+    var itemToUpdate = items.FirstOrDefault(item => item.Id == itemId);
+
+    if (itemToUpdate != null)
+    {
+        itemToUpdate.Price = newPrice;
+        itemToUpdate.Discount = newDiscount;
+        itemToUpdate.IsUpdated = true;
+
+        await SaveTableDataAsync(items);
+    }
+}
+
+public async Task SaveTableDataAsync(List<LucyModel> updatedData)
+{
+    string updatedJson = JsonConvert.SerializeObject(updatedData, Formatting.Indented);
+    await File.WriteAllTextAsync(tempJsonFile, updatedJson);
+}
+```
+
+---
+
+## **🎉 Conclusion: Alex Wins the Challenge! 🏆**
+With this **smart JSON update method**, Alex was able to:  
+✅ Modify **only selected properties** instead of overwriting the entire object.  
+✅ Keep **other properties safe** from accidental changes.  
+✅ Track which items were modified using **`isUpdated = true`**.  
+
+---
+
