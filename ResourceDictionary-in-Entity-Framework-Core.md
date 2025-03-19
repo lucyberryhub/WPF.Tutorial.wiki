@@ -1,4 +1,4 @@
-## **🌟 The Ultimate Guide to Using WPF ResourceDictionary in Entity Framework Core Without Crashing Migrations**  
+## **🌟 ResourceDictionary in Entity Framework Core Without Crashing Migrations**  
 
 > _"One day, Lucy Berry was happily coding her WPF application when suddenly... BOOM! ❌ Entity Framework Core threw an error: **Object reference not set to an instance of an object.** What happened?! 🤯"_  
 
